@@ -1,12 +1,12 @@
-import { addCommands, addMenuCommands } from 'commands';
-import { Plugin } from 'obsidian';
-import { DEFAULT_SETTINGS, SettingTab, VaultTransferSettings } from 'settings';
+import { addCommands, addMenuCommands } from "commands";
+import { Plugin } from "obsidian";
+import { DEFAULT_SETTINGS, SettingTab, VaultTransferSettings } from "settings";
 
 export default class VaultTransferPlugin extends Plugin {
 	settings: VaultTransferSettings;
 
 	async onload() {
-		console.log('loading vault-transfer plugin');
+		console.log("loading vault-transfer plugin");
 		await this.loadSettings();
 
 		addCommands(this);
@@ -16,7 +16,11 @@ export default class VaultTransferPlugin extends Plugin {
 	}
 
 	async loadSettings() {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+		this.settings = Object.assign(
+			{},
+			DEFAULT_SETTINGS,
+			await this.loadData(),
+		);
 	}
 
 	async saveSettings() {
@@ -24,6 +28,6 @@ export default class VaultTransferPlugin extends Plugin {
 	}
 
 	onunload(): void {
-		console.log('unloading vault-transfer plugin');
+		console.log("unloading vault-transfer plugin");
 	}
 }
